@@ -1,0 +1,583 @@
+% =====================================================================
+% ARTÍCULO (VERSIÓN FINAL, CORREGIDA Y COMPLETADA CON NUEVAS REFERENCIAS)
+% Afluencia peatonal según el tipo de jornada en el Parque Zarumilla
+% de Juliaca, Perú. Formato IEEE de conferencia, dos columnas.
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\addto\captionsspanish{\def\abstractname{Resumen}\def\IEEEkeywordsname{Palabras clave}}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+% Imagen con marcador si falta el archivo
+\newcommand{\imagen}[3]{%
+  \IfFileExists{#1}%
+    {\includegraphics[width=#2\columnwidth]{#1}}%
+    {\fbox{\parbox[c][3.2cm][c]{\dimexpr#2\columnwidth-2\fboxsep-2\fboxrule\relax}%
+      {\centering\small\textcolor{red}{[POR COMPLETAR: insertar #3]}}}}}
+
+% Mapa con flecha de norte y barra de escala
+\newcommand{\escalafrac}{0.25}
+\newcommand{\escalatexto}{50 m}
+\newcommand{\mapaconnorte}[2]{%
+  \IfFileExists{#1}%
+    {\begin{tikzpicture}
+       \node[anchor=south west,inner sep=0] (img) at (0,0)
+         {\includegraphics[width=#2\columnwidth]{#1}};
+       \begin{scope}[x={(img.south east)},y={(img.north west)}]
+         \draw[line width=2.4pt,white,-latex] (0.92,0.78) -- (0.92,0.92);
+         \draw[line width=1.0pt,black,-latex] (0.92,0.78) -- (0.92,0.92);
+         \node[fill=white,fill opacity=0.85,text opacity=1,inner sep=1pt,
+               font=\bfseries\scriptsize] at (0.92,0.96) {N};
+         \draw[line width=2.4pt,white] (0.05,0.07) -- ++(\escalafrac,0);
+         \draw[line width=1.0pt,black] (0.05,0.07) -- ++(\escalafrac,0);
+         \node[fill=white,fill opacity=0.85,text opacity=1,inner sep=1pt,
+               font=\scriptsize,anchor=south west] at (0.05,0.09) {\escalatexto};
+       \end{scope}
+     \end{tikzpicture}}%
+    {\fbox{\parbox[c][3.2cm][c]{\dimexpr#2\columnwidth-2\fboxsep-2\fboxrule\relax}%
+      {\centering\small\textcolor{red}{[POR COMPLETAR: insertar la captura del parque (archivo #1); la flecha de norte y la barra de escala se dibujan solas]}}}}}
+
+\begin{document}
+
+\title{Afluencia peatonal según el tipo de jornada en el Parque Zarumilla de Juliaca, Perú: un estudio de conteo directo}
+
+\author{\IEEEauthorblockN{Andrés Marcial Acero Mayta\textsuperscript{1}, Ronaldo Angelo Castillo Apaza\textsuperscript{1}, Johgo Choque Egawa\textsuperscript{1} y Tania Karin Butrón Maquera\textsuperscript{2}}
+\IEEEauthorblockA{\textsuperscript{1}Escuela Profesional de Arquitectura y Urbanismo, Universidad Nacional del Altiplano, Puno, Perú\\
+\textsuperscript{2}Facultad de Ingeniería Estadística e Informática, Universidad Nacional del Altiplano, Puno, Perú\\
+Correos: andres.acero@unap.edu.pe; ronaldo.castillo@unap.edu.pe; johgo.choque@unap.edu.pe; tania.butron@unap.edu.pe}}
+
+\maketitle
+
+\begin{abstract}
+Los parques urbanos cambian de uso según el día y los eventos que albergan,
+pero hay poca evidencia de la región andina. Este estudio compara la afluencia
+peatonal del Parque Zarumilla (Juliaca, Perú) en cuatro jornadas de 2026: un
+sábado de Halloween (31/10), el domingo festivo de Todos los Santos (01/11), un
+lunes (02/11) y un sábado (07/11). Se contaron los cruces de un segmento fijo
+de 16,48~m en 75 intervalos de 5 minutos, en franjas de mañana y tarde, y se
+registraron la actividad organizada, el clima y la temperatura. Se clasificó como
+\emph{ordinaria} toda jornada sin feriado oficial, de modo que el grupo ordinario
+($n=45$) incluye el sábado de Halloween, que tuvo un evento masivo. Los datos
+se analizaron principalmente mediante estadística descriptiva; las pruebas
+inferenciales se consideraron exploratorias debido a la dependencia temporal
+de los intervalos y al reducido número de jornadas observadas. La afluencia media difirió entre jornadas
+($F_{3,71}=17{,}6$; $p<0{,}001$): 14,6 cruces por intervalo el 31/10, 5,0 el
+festivo, 4,3 el lunes y 9,5 el 07/11. El festivo tuvo menos afluencia que el
+grupo ordinario (5,0 frente a 9,5; $p<0{,}001$), pero sin el sábado de Halloween
+la diferencia no fue significativa (5,0 frente a 6,9; $p=0{,}055$), y el
+festivo no difirió del lunes ($p=0{,}45$). Con la binomial negativa, el sábado de
+Halloween tuvo 3,2 veces la tasa del festivo (IC 95\,\%: 2,1 a 4,7). La
+actividad organizada se asoció con la clasificación de afluencia ($\chi^2=23{,}11$;
+$p<0{,}001$; $V=0{,}56$); la temperatura no mostró asociación lineal
+($n=75$; $p=0{,}616$). Se recomienda diseñar el parque con espacio flexible para picos de
+eventos y con resguardo contra el viento y la lluvia.
+\end{abstract}
+
+\begin{IEEEkeywords}
+afluencia peatonal, parque urbano, conteo directo, binomial negativa, Juliaca
+\end{IEEEkeywords}
+
+\section{Introducción}
+Los parques urbanos son espacios clave de la vida pública, pero su uso es
+dinámico. Un metaanálisis de 30 estudios halló que la hora del día tiene los
+efectos más fuertes sobre el número de visitantes y que las actividades
+organizadas son el rasgo del parque más asociado al uso, mientras que la
+diferencia entre fin de semana y día laborable no es consistente~\cite{park2025}.
+En Fuzhou (China) el uso fue mayor en un feriado nacional que en una semana
+laboral~\cite{cui2024}, y en Shanghái los eventos al aire libre cambiaron la
+curva horaria de un parque~\cite{chen2021}. Ninguno de los 30 estudios del
+metaanálisis proviene de Perú ni de la región andina~\cite{park2025}, y no hay
+evidencia sobre cómo cambia el uso de un parque en festividades locales, como
+Todos los Santos, o en eventos masivos, como Halloween.
+
+El conteo de peatones por intervalos cortos permite describir la llegada de
+personas con modelos de conteo~\cite{dobrinoiu2025}, y los estudios de uso de
+parques emplean con frecuencia regresiones de Poisson o binomial
+negativa~\cite{park2025}; sin embargo, esos trabajos no consideraron
+eventos ni clima. La literatura reciente también advierte que el volumen de
+tránsito no refleja por sí solo la intensidad de las actividades sociales en el
+espacio público~\cite{lee2025}, y en ciudades intermedias de Latinoamérica el
+comercio informal altera la movilidad peatonal~\cite{sotoguayara2025}. Este
+estudio llena ese vacío en el Parque Zarumilla de Juliaca. La \emph{pregunta} es
+si la afluencia peatonal media (cruces por intervalo de 5 minutos) difiere entre
+un sábado con evento masivo, un domingo festivo y días ordinarios; el
+\emph{objetivo} es compararla y evaluar su asociación con la franja horaria, la
+actividad, el clima y la temperatura; y la \emph{hipótesis nula} es que la media
+es igual en todas las jornadas ($H_0:\mu_1=\dots=\mu_4$), frente a la alternativa
+de que al menos una difiere ($H_1$), con $\alpha=0{,}05$.
+
+\section{Materiales y métodos}
+
+\subsection{Área de estudio y punto de conteo}
+El estudio se hizo en el Parque Zarumilla, en Juliaca (Puno, Perú), de unos
+100~m $\times$ 150~m, con una zona central amplia donde se realizan ferias y
+ensayos, y con poca sombra y pocos árboles. Los cruces se contaron en un
+segmento lineal fijo de 16,48~m en el acceso suroeste que conecta el perímetro
+con el anillo del monumento central, un cuello de botella del flujo interno, con
+visibilidad sin obstrucción. La Fig.~\ref{fig:mapa_general} presenta la
+ubicación geográfica del parque a escala macro y micro, y la
+Fig.~\ref{fig:ubicacion} detalla el segmento de conteo con la posición del
+observador.
+
+\begin{figure}[!t]
+\centering
+\imagen{mapa-ubicacion.png}{0.98}{Mapa de ubicación macro y micro del Parque Zarumilla}
+\caption{Ubicación geográfica del Parque Zarumilla en Juliaca y detalle del área de estudio. Fuente: Elaboración propia con Google Earth Pro, 2025.}
+\label{fig:mapa_general}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\imagen{fig-ubicacion.png}{0.95}{Captura del segmento de conteo de 16,48 m en el acceso suroeste}
+\caption{Detalle del segmento lineal fijo de 16,48 m y posición del observador en el acceso suroeste del parque. Fuente: Google Earth Pro, 2025.}
+\label{fig:ubicacion}
+\end{figure}
+
+\subsection{Diseño y muestreo}
+Un observador único contó las personas que cruzaron el segmento, en cualquier
+sentido, en intervalos de 5 minutos (6 minutos por ciclo, con 1 minuto para
+anotar). Los intervalos se agruparon en bloques de 30 minutos (5 intervalos),
+sorteados al azar dentro de dos franjas: mañana (8:00--11:00) y tarde
+(15:00--18:00). Se midieron cuatro jornadas de 2026: sábado 31 de octubre
+(15 intervalos), domingo 1 de noviembre, festivo por Todos los Santos
+\cite{feriados} (30), lunes 2 de noviembre (15) y sábado 7 de noviembre (15), en
+total 75 intervalos.
+
+\emph{Clasificación de las jornadas.} Se consideró \emph{festiva} solo la jornada
+con feriado oficial \cite{feriados} (el 01/11) y \emph{ordinaria} toda la demás,
+incluido el sábado 31/10. Ese sábado no es feriado, pero coincidió con Halloween
+y con un evento de disfraces en el parque; por eso el grupo ordinario
+($n=45$) reúne tres jornadas distintas (31/10, 02/11 y 07/11), y sus resultados
+se presentan además por jornada y con un análisis que excluye el 31/10. Los
+bloques del 7 de noviembre se eligieron con horas aproximadas a las del 31 de
+octubre para comparar el mismo día de la semana con y sin Halloween, por lo que
+esa jornada no es una muestra sorteada. Los cruces de un grupo grande (22 el
+31/10 por la mañana; 18 el 07/11) se marcaron y se conservaron en el análisis.
+
+\subsection{Variables}
+La Tabla~\ref{tab:datos} resume las variables, sus unidades, el tipo de dato y
+la fuente. El diseño es mixto: el conteo, la franja, la actividad y el clima son
+primarios, y la temperatura es secundaria.
+
+\begin{table}[!t]
+\caption{Variables, unidades y fuentes}
+\label{tab:datos}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{2.0cm} p{2.5cm} p{1.2cm} p{2.3cm}}
+\toprule
+\textbf{Variable} & \textbf{Unidad o categorías} & \textbf{Origen} & \textbf{Fuente}\\
+\midrule
+Cruces (conteo) & personas por 5 min (discreta) & Primario & Conteo directo en campo\\
+Jornada & sáb. 31/10, dom. 01/11, lun. 02/11, sáb. 07/11 & Primario & Observación de campo\\
+Tipo de día & festivo (feriado oficial); ordinario (el resto, incluido el 31/10) & Primario & Calendario de feriados~\cite{feriados}\\
+Franja & mañana; tarde & Primario & Hoja de registro\\
+Actividad & sí/no (feria, ensayo, evento) & Primario & Observación\\
+Clima & despejado; nublado o lluvia & Primario & Observación visual\\
+Temperatura & \textdegree C (continua) & Secundario & Meteored~\cite{meteored}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Justificación de las franjas horarias}
+El levantamiento se limitó a la mañana y la tarde por las razones siguientes.
+
+\emph{Comercio ambulatorio y eventos.} Las notas de campo muestran que la
+actividad comercial y de eventos ocurre en horas diurnas: carpas de venta y
+ensayos por la mañana (31/10 y 07/11), carpas cerca del segmento por la tarde
+(07/11) y un evento de disfraces por la tarde (31/10). Las observaciones indican que las carpas se instalan a las 08:00 y se retiran a las 18:00, y que el parque queda desocupado por la noche. Como el flujo en el segmento depende de ese
+entorno comercial, las dos franjas diurnas lo cubren en su periodo de
+funcionamiento.
+
+\emph{Clima.} Durante las franjas muestreadas la temperatura fue de 13 a
+20\,\textdegree C \cite{meteored}, con llovizna leve (lunes por la tarde) y viento
+fuerte (domingo por la tarde) que ya modificaron el flujo. De noche la
+temperatura mínima media de noviembre desciende a 3,0\,\textdegree C \cite{senamhi}, lo que sumaría otra
+fuente de variación climática que, con un observador y sin sensores en el lugar,
+no podría controlarse.
+
+\emph{Visibilidad y seguridad.} El conteo se hace a simple vista en un segmento
+de 16,48~m sin obstrucción durante el día. Con poca luz la exactitud no sería
+comparable y un observador único correría más riesgo. El segmento cuenta con
+alumbrado artificial que se enciende a las 18:00, por lo que el conteo se dificulta después de esa hora.
+
+\emph{Tamaño de muestra.} Con 30 intervalos por grupo, la prueba $t$ de Welch
+($\alpha=0{,}05$, dos colas) tiene una potencia de 0,80 para diferencias
+estandarizadas de $d\approx0{,}74$ ($d\approx0{,}67$ con 30 y 45 intervalos), y
+el teorema del límite central respalda la normalidad aproximada de las medias.
+Una tercera franja repartiría esos intervalos en más celdas de comparación y
+reduciría la potencia.
+
+\emph{Alcance.} Los estudios previos señalan que el uso también se concentra al
+final de la tarde y en la noche~\cite{park2025,chen2021}. Por eso los resultados
+describen el uso diurno y el uso nocturno queda como limitación y línea futura.
+
+\subsection{Procesamiento estadístico}
+Todo el análisis se hizo en Python con pandas, NumPy y SciPy~\cite{scipy}, con
+$\alpha=0{,}05$; el cuaderno reproducible y la base de datos se incluyen como material
+complementario (\texttt{analisis\_zarumilla\_v4\_actividad\_corregida.ipynb} y
+\texttt{Analisis\_Zarumilla\_corregido\_actividad.xlsx}).
+Se calcularon estadísticos descriptivos e intervalos de confianza (IC) del 95\,%
+con la distribución $t$. Las comparaciones mediante ANOVA, Welch,
+Mann--Whitney y Kruskal--Wallis, así como las pruebas $\chi^2$ de independencia,
+se trataron como análisis exploratorios y no como pruebas confirmatorias. La
+afluencia se clasificó como alta cuando superó la mediana de 7 cruces. La
+variable actividad se definió exclusivamente como la presencia de una actividad
+organizada o programada (por ejemplo, ensayos o eventos), no como cualquier
+uso espontáneo del parque. Tras confirmar que los ensayos del 31/10 y del 07/11 se desarrollaron durante
+toda la mañana, los diez intervalos matutinos de cada jornada se codificaron
+como actividad presente; los cinco intervalos de la tarde de ambas jornadas
+se mantuvieron como ausencia de actividad organizada. Se revisaron la
+normalidad (Shapiro--Wilk) y la igualdad de varianzas (Levene), sin interpretar
+la falta de rechazo como demostración de los supuestos.
+
+Como los conteos presentaron sobredispersión, el modelo principal para comparar
+jornadas fue la \emph{regresión binomial negativa} (NB2, enlace logarítmico), con
+la jornada y la franja como variables explicativas y el domingo festivo como
+referencia. Los intervalos de un mismo bloque de 30 minutos pueden estar correlacionados.
+Aunque se exploró un estimador robusto agrupado por bloque (15 bloques), estos
+bloques están anidados en solo cuatro jornadas; por ello, la agrupación no
+resuelve la dependencia entre observaciones de una misma fecha y los valores
+$p$ de los modelos se interpretan con cautela, sin generalización a otros días. El modelo se
+comparó con uno de Poisson mediante el AIC. El ajuste de Poisson (con $\chi^2$,
+clases con esperados $\geq 5$) y la prueba de dispersión se usaron solo como
+diagnóstico. La relación con la temperatura se evaluó con una regresión lineal
+simple.
+
+\subsection{Declaración de uso de inteligencia artificial}
+Se utilizó un asistente de inteligencia artificial (Claude, de Anthropic) como
+apoyo en la redacción del manuscrito, en la escritura del código de análisis y en
+la revisión de los cálculos. Los autores recogieron los datos en campo, revisaron
+y verificaron los resultados y son responsables del análisis y de las
+conclusiones.
+
+\section{Resultados}
+\subsection{Descriptivos}
+La Tabla~\ref{tab:desc} y la Fig.~\ref{fig:media} muestran la afluencia por
+jornada y franja. El sábado 31 de octubre tuvo la media más alta (14,6 cruces
+por intervalo) y la tarde de ese día llegó a 23,8; el domingo festivo y el lunes
+tuvieron medias parecidas (5,0 y 4,3). La Tabla~\ref{tab:desc} presenta los
+estadísticos descriptivos completos por jornada y franja horaria, incluyendo el
+tamaño de muestra, la media, la desviación estándar y los intervalos de confianza
+al 95\,\% para cada subgrupo. La Fig.~\ref{fig:media} ilustra gráficamente estas
+medias con sus intervalos de confianza y los puntos correspondientes a cada
+intervalo de conteo, lo que permite apreciar la dispersión individual de los
+datos.
+
+\begin{table*}[!t]
+\caption{Cruces por intervalo de 5 min por jornada y franja (media, desviación estándar e IC del 95\,\%)}
+\label{tab:desc}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l ccc ccc ccc}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Todo el día}} & \multicolumn{3}{c}{\textbf{Mañana}} & \multicolumn{3}{c}{\textbf{Tarde}}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+\textbf{Jornada} & $n$ & Media (DE) & IC 95\,\% & $n$ & Media (DE) & IC 95\,\% & $n$ & Media (DE) & IC 95\,\%\\
+\midrule
+Sáb 31/10 (Halloween, ordinaria) & 15 & 14,60 (8,11) & 10,11--19,09 & 10 & 10,00 (5,23) & 6,26--13,74 & 5 & 23,80 (3,19) & 19,83--27,77\\
+Dom 01/11 (festivo) & 30 & 5,00 (3,48) & 3,70--6,30 & 15 & 2,93 (2,52) & 1,54--4,33 & 15 & 7,07 (3,10) & 5,35--8,79\\
+Lun 02/11 (ordinaria) & 15 & 4,33 (2,32) & 3,05--5,62 & 5 & 3,80 (2,59) & 0,59--7,01 & 10 & 4,60 (2,27) & 2,98--6,22\\
+Sáb 07/11 (ordinaria) & 15 & 9,47 (3,72) & 7,41--11,53 & 10 & 10,40 (4,09) & 7,48--13,32 & 5 & 7,60 (2,07) & 5,03--10,17\\
+\midrule
+Grupo ordinario (31/10, 02/11 y 07/11) & 45 & 9,47 (6,71) & 7,45--11,48 & -- & -- & -- & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\imagen{fig-media-jornada.png}{0.95}{gráfico de la media por jornada}
+\caption{Media de cruces por intervalo de 5 min por jornada (barras: IC del 95\,\%;
+puntos: intervalos). Fuente: elaboración propia (Python).}
+\label{fig:media}
+\end{figure}
+
+\subsection{Comparación entre jornadas}
+Los descriptivos muestran diferencias entre las cuatro jornadas. Como las
+varianzas no fueron iguales (Levene $p<0{,}001$) y los intervalos están
+agrupados temporalmente dentro de solo cuatro jornadas, las pruebas ANOVA,
+Welch y Kruskal--Wallis se presentan únicamente como exploratorias; no
+constituyen confirmación inferencial independiente. La
+Tabla~\ref{tab:welch} presenta las comparaciones por pares mediante la prueba
+$t$ de Welch, incluyendo las medias comparadas, la diferencia con su intervalo
+de confianza al 95\,\%, el estadístico $t$ con sus grados de libertad, el valor
+$p$, el tamaño del efecto ($d$ de Cohen) y el valor $p$ de la prueba de
+Mann--Whitney como verificación no paramétrica. No se utiliza Tukey HSD como análisis post hoc principal debido a la
+heterogeneidad de varianzas y al carácter exploratorio del diseño. Las
+comparaciones por pares de la Tabla~\ref{tab:welch} se incluyen como
+descripciones complementarias y deben interpretarse considerando que los
+intervalos de una misma jornada no son réplicas independientes.
+
+\begin{table*}[!t]
+\caption{Comparaciones por pares con $t$ de Welch}
+\label{tab:welch}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l c c c c c c}
+\toprule
+\textbf{Comparación} & \textbf{Medias} & \textbf{Diferencia (IC 95\,\%)} & $t$ (gl) & $p$ & $d$ de Cohen & $p$ Mann--Whitney\\
+\midrule
+Festivo vs. ordinario, incluido el 31/10 ($n=30$ y $45$) & 5,00 vs. 9,47 & $-4{,}47$ ($-6{,}83$; $-2{,}10$) & $-3{,}77$ (69,5) & $<0{,}001$ & $-0{,}84$ & 0,001\\
+Festivo vs. ordinario sin el 31/10 ($n=30$ y $30$) & 5,00 vs. 6,90 & $-1{,}90$ ($-3{,}84$; 0,04) & $-1{,}96$ (56,9) & 0,055 & $-0{,}51$ & 0,056\\
+Mañana vs. tarde ($n=40$ y $35$) & 6,67 vs. 8,83 & $-2{,}15$ ($-4{,}97$; 0,66) & $-1{,}53$ (62,2) & 0,132 & $-0{,}36$ & 0,209\\
+Sáb 31/10 vs. sáb 07/11, día & 14,60 vs. 9,47 & 5,13 (0,32; 9,95) & 2,23 (19,6) & 0,038 & 0,81 & 0,092\\
+Sáb 31/10 vs. sáb 07/11, mañana & 10,00 vs. 10,40 & $-0{,}40$ ($-4{,}83$; 4,03) & $-0{,}19$ (17,0) & 0,851 & $-0{,}09$ & 0,760\\
+Sáb 31/10 vs. sáb 07/11, tarde & 23,80 vs. 7,60 & 16,20 (12,16; 20,24) & 9,51 (6,9) & $<0{,}001$ & 6,02 & 0,008\\
+Sáb 31/10 vs. dom 01/11 & 14,60 vs. 5,00 & 9,60 (4,97; 14,23) & 4,39 (16,6) & $<0{,}001$ & 1,54 & $<0{,}001$\\
+Dom 01/11 vs. lun 02/11 & 5,00 vs. 4,33 & 0,67 ($-1{,}10$; 2,43) & 0,76 (39,3) & 0,450 & 0,23 & 0,663\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+
+\subsection{Festivo, mañana y tarde, y los dos sábados}
+El domingo festivo tuvo menos afluencia que el grupo ordinario completo (5,0
+frente a 9,5; $p<0{,}001$), pero esa diferencia depende del sábado de
+Halloween: al excluir el 31/10 el grupo ordinario baja a 6,9 y la diferencia con
+el festivo deja de ser significativa ($p=0{,}055$), y el festivo no difirió del
+lunes. La media del grupo ordinario (9,47) coincide por azar con la del sábado 7
+de noviembre (9,47), aunque se trata de datos distintos. Entre los dos sábados,
+la mañana fue igual (10,0 y 10,4; $p=0{,}85$), con ensayos y carpas en ambos, y
+la tarde cayó de 23,8 a 7,6 ($p<0{,}001$; solo cinco intervalos por grupo). La
+tarde del 31/10 fue 2,4 veces la mañana del mismo día (23,8 frente a 10,0) y 3,1
+veces la tarde del 7/11 (23,8 frente a 7,6). La diferencia de todo el día (14,6
+y 9,5) es moderada ($p=0{,}038$ en Welch, pero $p=0{,}092$ en Mann--Whitney). La
+Fig.~\ref{fig:box} presenta la distribución de los cruces por intervalo mediante
+diagramas de cajas, desagregados por jornada y franja horaria, lo que permite
+visualizar la dispersión y los valores atípicos en cada subgrupo.
+
+\begin{figure}[!t]
+\centering
+\imagen{fig-box-jornada-franja.png}{0.95}{gráfico de cajas por jornada y franja}
+\caption{Distribución de los cruces por intervalo, por jornada y franja
+horaria. Fuente: elaboración propia (Python).}
+\label{fig:box}
+\end{figure}
+
+\subsection{Regresión binomial negativa}
+Los conteos mostraron sobredispersión (índice de 2,43 en el festivo y de 4,51 el
+31/10), por lo que se ajustó una regresión binomial negativa con errores robustos
+por bloque. Frente al modelo de Poisson, el ajuste mejoró (AIC de 404,9 frente
+a 420,5; parámetro de dispersión $\hat\alpha=0{,}115$). La
+Tabla~\ref{tab:nb} muestra las razones de tasas respecto del domingo festivo: el
+sábado de Halloween tuvo 3,2 veces la tasa de cruces, el sábado 7 tuvo 2,2 veces
+y el lunes no difirió. Ajustada por jornada, la tarde tuvo 1,7 veces la tasa de
+la mañana; sin ajustar, esa diferencia no fue significativa ($p=0{,}13$,
+Tabla~\ref{tab:welch}) porque la tarde alta del 31/10 queda compensada por la
+tarde baja del 7/11. El efecto conjunto de la jornada fue significativo (Wald
+robusto $\chi^2=53{,}5$; gl = 3; $p<0{,}001$). En un modelo solo con el tipo de
+día, la razón de tasas festivo/ordinario fue 0,53 (IC 95\,\%: 0,29 a 0,98;
+$p=0{,}043$), un resultado en el límite que, como se vio, depende de la inclusión
+del 31/10. La Tabla~\ref{tab:nb} detalla cada término del modelo con su razón de
+tasas, intervalo de confianza al 95\,\% y valor $p$, permitiendo identificar qué
+jornadas y franjas contribuyen significativamente a las diferencias observadas.
+
+\emph{Análisis de sensibilidad.} Para evaluar el impacto de la jornada con evento masivo, se repitió el modelo excluyendo el sábado 31/10. Al hacerlo, la razón de tasas del festivo frente al grupo ordinario restante (lunes y sábado 7) fue 0,72 (IC 95\,\%: 0,40--1,30; $p=0{,}25$), sin significancia estadística. Este resultado indica que, al excluir Halloween, los datos no permiten distinguir la tasa del festivo de la del grupo ordinario restante.
+
+\begin{table}[!t]
+\caption{Binomial negativa: razones de tasas (errores robustos por bloque)}
+\label{tab:nb}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Término} & \textbf{Razón de tasas} & \textbf{IC 95\,\%} & $p$\\
+\midrule
+Sáb 31/10 vs. dom 01/11 & 3,15 & 2,10--4,71 & $<0{,}001$\\
+Lun 02/11 vs. dom 01/11 & 0,82 & 0,61--1,11 & 0,176\\
+Sáb 07/11 vs. dom 01/11 & 2,21 & 1,22--4,00 & 0,013\\
+Tarde vs. mañana & 1,68 & 1,14--2,46 & 0,012\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Asociaciones ($\chi^2$)}
+La Tabla~\ref{tab:chi} muestra la asociación entre la afluencia alta o baja
+(mediana = 7 cruces) y cada variable. La actividad organizada y el tipo de día mostraron asociación con la
+clasificación de afluencia; la franja y el clima no. Para actividad, las
+frecuencias esperadas fueron todas mayores que 5, por lo que se informa la
+prueba $\chi^2$ de Pearson. La asociación actividad--afluencia debe
+interpretarse como exploratoria, ya que ambas variables se observaron en
+intervalos agrupados dentro de cuatro jornadas. La $V$ de Cramér resume la
+magnitud de la asociación en esta muestra.
+
+\begin{table}[!t]
+\caption{Pruebas $\chi^2$ de independencia con la afluencia alta o baja}
+\label{tab:chi}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Variable} & $\chi^2$ (gl = 1) & $p$ & $p$ Fisher & $V$ de Cramér\\
+\midrule
+Tipo de día & 6,68 & 0,010 & 0,016 & 0,30\\
+Franja & 0,06 & 0,802 & 0,819 & 0,03\\
+Clima & 0,01 & 0,938 & 1,000 & 0,01\\
+Actividad & 23,11 & $<0{,}001$ & $<0{,}001$ & 0,56\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\imagen{fig-actividad-afluencia.png}{0.95}{frecuencia de afluencia alta y baja según actividad organizada}
+\caption{Frecuencias de afluencia alta y baja según presencia de actividad organizada. Fuente: elaboración propia.}
+\label{fig:actividad}
+\end{figure}
+
+\subsection{Diagnóstico de Poisson}
+En el domingo festivo la media fue 5,0 y la varianza 12,1, un índice de dispersión
+de 2,43 (prueba de dispersión $\chi^2=70{,}4$; gl = 29; $p<0{,}001$), de modo que
+los cruces no siguen una distribución de Poisson. El ajuste $\chi^2$ con clases de
+esperados $\geq 5$ no lo rechazó ($\chi^2=4{,}41$; gl = 2; $p=0{,}11$), pero ese
+resultado refleja la poca potencia de la prueba con solo cuatro clases y no valida
+el modelo: en la Fig.~\ref{fig:poisson} hay más intervalos con 3 o menos cruces
+(12 frente a 7,9 esperados) y menos con 4 o 5 (6 frente a 10,5) de los que
+predice Poisson. En los demás grupos la muestra (15 intervalos) solo permitió dos
+clases y el ajuste no pudo probarse; el lunes y el sábado 7 tuvieron una
+dispersión cercana a 1 (1,24 y 1,46), mientras que el sábado 31 fue de 4,51. La
+Fig.~\ref{fig:poisson} compara las frecuencias observadas y esperadas según el
+modelo de Poisson para el domingo festivo, evidenciando visualmente las
+discrepancias entre ambas distribuciones.
+
+\begin{figure}[!t]
+\centering
+\imagen{fig-poisson-festivo.png}{0.95}{gráfico de observados y esperados de Poisson del festivo}
+\caption{Frecuencia observada y esperada según Poisson ($\lambda=5{,}0$) en el
+domingo festivo. Fuente: elaboración propia (Python).}
+\label{fig:poisson}
+\end{figure}
+
+\subsection{Temperatura}
+La temperatura no explicó el conteo ($n=75$; pendiente $-0{,}17$ cruces por
+\textdegree C, IC 95\,\% de $-0{,}82$ a $0{,}49$; $R^2=0{,}0035$; $p=0{,}616$).
+Los 75 intervalos disponen de un registro de temperatura, por lo que no fue
+necesario excluir observaciones de esta regresión. La Fig.~\ref{fig:temperatura} muestra la dispersión de los
+conteos en función de la temperatura, junto con la recta de regresión lineal
+ajustada y su banda de confianza al 95\,\%, evidenciando la ausencia de una
+relación lineal clara entre ambas variables en el rango de temperaturas
+estudiado.
+
+\begin{figure}[!t]
+\centering
+\imagen{fig-temperatura.png}{0.95}{Dispersión y recta de ajuste lineal entre temperatura y conteo}
+\caption{Relación entre la temperatura (°C) y los cruces por intervalo, con la recta de regresión lineal y su banda de confianza al 95\,\%. Fuente: elaboración propia (Python).}
+\label{fig:temperatura}
+\end{figure}
+
+\subsection{Validación de métricas y robustez del modelo}
+Para asegurar que las conclusiones no dependan de un ajuste estadístico fortuito, se realizó una validación de las métricas y supuestos del modelo principal. La Tabla~\ref{tab:validacion} resume las pruebas aplicadas, incluyendo el estadístico de cada prueba, su valor $p$ y la decisión correspondiente respecto a los supuestos del modelo.
+
+\begin{table}[!t]
+\caption{Validación de supuestos del modelo}
+\label{tab:validacion}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Prueba} & \textbf{Estadístico} & \textbf{p} & \textbf{Decisión} \\
+\midrule
+Shapiro-Wilk (Festivo) & $W = 0{,}936$ & 0,072 & No se rechaza normalidad \\
+Levene (4 jornadas) & $F = 7{,}353$ & $<0{,}001$ & Varianzas distintas \\
+Dispersión (Festivo) & $\chi^2 = 70{,}4$ & $<0{,}001$ & Sobredispersión \\
+AIC (BN vs Poisson) & $404{,}9$ vs $420{,}5$ & -- & BN preferida \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La selección del modelo se apoyó en el Criterio de Información de Akaike (AIC): la regresión binomial negativa presentó un AIC de 404,9, inferior al de Poisson (420,5). El parámetro de dispersión estimado fue $\hat{\alpha}=0{,}115$; no se reporta un valor $p$ independiente para este parámetro. La prueba de dispersión del grupo festivo ($p<0{,}001$) aporta evidencia de sobredispersión y respalda el uso de la binomial negativa. En segundo lugar, se validó la homogeneidad de varianzas: dado que la prueba de Levene fue significativa ($p<0{,}001$), se aplicaron pruebas robustas ($t$ de Welch y Kruskal--Wallis) que no asumen varianzas iguales, que describen diferencias exploratorias, pero no eliminan la dependencia temporal ni la falta de replicación de jornadas. Finalmente, se evaluó la robustez del tamaño muestral mediante el cálculo de potencia estadística, confirmando que con $n=30$ intervalos por grupo se detectan diferencias de $d \approx 0{,}74$ con una potencia del 80\,\%, aunque este cálculo no corrige la dependencia temporal ni sustituye la replicación de jornadas.
+
+\section{Discusión}
+El tipo de jornada condicionó la afluencia, pero no como sugería la hipótesis inicial. El grupo ordinario reúne el sábado de Halloween, un lunes y un sábado sin evento, y la diferencia entre el festivo y ese grupo depende del 31/10: sin él, deja de ser significativa. Todos los Santos se parece a un lunes (5,0 y 4,3), y lo que elevó el uso fue el evento masivo de Halloween, con una tarde de 23,8 cruces por intervalo (unos 290 por hora) frente a unos 50 a 60 por hora en el festivo y el lunes. La mañana de ambos sábados fue igual, con ensayos y carpas, lo que sugiere que esa actividad sostiene un uso base cercano a 10 cruces por intervalo incluso sin un evento mayor, coherente con la asociación entre actividad y afluencia (Tabla~\ref{tab:chi}) y con la literatura sobre actividades organizadas~\cite{park2025} y eventos al aire libre~\cite{chen2021}. A diferencia de Fuzhou~\cite{cui2024}, el festivo no aumentó el uso; una explicación posible, que este estudio no puede probar, es que Todos los Santos es una fecha conmemorativa y no de ocio como la Fiesta Nacional china.
+
+Las observaciones de campo apuntan a efectos del clima que el conteo por intervalo no capturó: el viento fuerte del domingo por la tarde provocó una salida de personas (14 y 13 cruces en dos intervalos seguidos) y la llovizna del lunes redujo el uso. Los cruces incluyen entradas y salidas, de modo que una salida masiva eleva el conteo. La sobredispersión refleja la llegada de grupos, como el de ensayantes que cruzó junto (22 cruces), y hace inadecuado el modelo de Poisson aunque la prueba de bondad de ajuste no lo rechace; por eso las comparaciones se hicieron con binomial negativa y errores robustos por bloque, una práctica habitual en estudios de conteo de visitantes~\cite{park2025}.
+
+En cuanto al contraste con la literatura, se reporta que los fines de semana y festivos concentran la mayor visitación~\cite{xu2024}. Sin embargo, en nuestro estudio el domingo festivo tuvo una afluencia baja, lo que sugiere que en Juliaca los eventos masivos (como Halloween) tienen un poder de atracción mayor que el calendario oficial. Además, la literatura sobre movilidad en ciudades intermedias latinoamericanas señala que el comercio informal obstaculiza el flujo~\cite{sotoguayara2025}, mientras que en el Parque Zarumilla la actividad comercial y los eventos actuaron como atractores de flujo, no como obstáculos.
+
+Las recomendaciones de diseño que se derivan de estos hallazgos son las siguientes. Primero, el anillo central y los accesos deben absorber picos de eventos, con espacio libre y circulación clara, porque el flujo pasó de unos 50 a unos 290 cruces por hora. Segundo, conviene resguardo contra el viento y la lluvia, pues ambos alteraron el uso por la tarde. Tercero, las notas de campo registraron mucho calor percibido por la mañana (18 a 20\,\textdegree C) en un parque con poca sombra, por lo que se sugiere sombra en las zonas de espera.
+
+Las limitaciones del estudio son varias. Hay cuatro jornadas y un solo observador, con un único segmento de conteo; el festivo es uno solo y cae en domingo; los grupos de cinco intervalos (como la tarde de cada sábado) dan comparaciones frágiles; los intervalos de un mismo bloque no son del todo independientes y la inferencia agrupada se apoya en solo 15 bloques; el sábado 7 no fue una muestra sorteada; la variable actividad organizada se confirmó para las mañanas del 31/10 y del 07/11 a partir del desarrollo continuo de los ensayos; el conteo incluye entradas y salidas; la temperatura procede de una fuente externa y no de un sensor en el parque; el análisis cubre solo mañana y tarde; y la comparación depende del criterio de la variable actividad, que se registró en campo. Estas limitaciones deben considerarse al interpretar los resultados y sugieren direcciones para futuras investigaciones.
+
+\section{Conclusiones}
+La afluencia media difirió significativamente entre las cuatro jornadas estudiadas ($p<0{,}001$), con valores de 14,6, 5,0, 4,3 y 9,5 cruces por intervalo para el sábado de Halloween, el domingo festivo, el lunes y el sábado 7 de noviembre, respectivamente. El grupo ordinario, que incluye el sábado de Halloween, mostró una afluencia mayor que el festivo; sin embargo, al excluir el 31/10 del grupo ordinario, la diferencia con el festivo dejó de ser significativa, y el festivo no difirió del lunes, lo que indica que el efecto del tipo de día está fuertemente condicionado por la presencia del evento masivo. El aumento del 31 de octubre se debió al evento de Halloween: su tarde fue 2,4 veces su mañana y 3,1 veces la tarde del 7 de noviembre, y la tasa del día fue 3,2 veces la del festivo según el modelo binomial negativo. Los conteos presentaron sobredispersión (varianza 2,4 veces la media en el festivo), lo que hace inadecuado el modelo de Poisson aunque la prueba de bondad de ajuste no lo rechace, por lo que se recomienda el uso de la binomial negativa con errores robustos por bloque para este tipo de datos. La actividad organizada se asoció con la clasificación de afluencia en esta muestra ($\chi^2=23{,}11$; $p<0{,}001$; $V=0{,}56$), mientras que la temperatura no mostró una asociación lineal significativa con el número de cruces y el clima no presentó asociación significativa con la clasificación de afluencia alta o baja. Esta asociación es exploratoria y no demuestra causalidad. Con base en estos hallazgos, se recomienda diseñar el parque con espacio flexible para eventos y con resguardo contra el viento y la lluvia, así como incorporar sombra en las zonas de espera. Futuros estudios deberían incluir más jornadas, el horario nocturno y más observadores para superar las limitaciones identificadas y profundizar en la comprensión de la dinámica de uso de los parques urbanos en la región andina.
+
+\begin{thebibliography}{1}
+
+\bibitem{park2025}
+K.~Park and A.~Khanal, ``Park features, neighborhood environment, and time
+factors affect park visitor volume: A meta-analysis,'' \emph{Environ. Behav.},
+vol.~57, no.~3--4, pp.~296--325, 2025, doi: 10.1177/00139165251342974.
+
+\bibitem{cui2024}
+T.~Cui, Y.~Ye, Y.~Zhuang, Q.~Lin, M.~Yan, L.~Zhang, and L.~Zhu, ``A study of
+the changing characteristics and influencing factors of holiday visitor
+vitality in urban parks: The case of Fuzhou, China,'' \emph{PLoS ONE},
+vol.~19, no.~12, Art. no. e0311546, Dec. 2024, doi: 10.1371/journal.pone.0311546.
+
+\bibitem{chen2021}
+D.~Chen, X.~Long, Z.~Li, C.~Liao, C.~Xie, and S.~Che, ``Exploring the
+determinants of urban green space utilization based on microblog check-in data
+in Shanghai, China,'' \emph{Forests}, vol.~12, no.~12, Art. no. 1783, Dec.
+2021, doi: 10.3390/f12121783.
+
+\bibitem{dobrinoiu2025}
+R.-A.~Dobrinoiu, A.~Semenescu, I.-C.~Chiva, and F.~V.~Rusc\u{a}, ``Modeling
+pedestrian flows between Regie Campus and Politehnica University Campus in
+order to design a moving walkway transfer system -- Part 1,'' \emph{Ann. Acad.
+Rom. Sci. Ser. Eng. Sci.}, vol.~17, no.~1, pp.~61--73, 2025,
+doi: 10.56082/annalsarscieng.2025.1.61.
+
+\bibitem{lee2025}
+J. M. Lee, ``Exploring entry-exit correlation coefficient (EEC) as new quantitative social activities performance measurement of public space: The case of Dilworth Park, Philadelphia,'' \emph{Frontiers of Architectural Research}, vol. 14, no. 2, pp. 1--15, 2025, doi: 10.1016/j.foar.2024.06.010.
+
+\bibitem{sotoguayara2025}
+M. A. Soto-Guayara, J. M. Galindo-García, M. J. Rojas-Salgado y J. G. Zuluaga-Villermo, ``Análisis de la movilidad peatonal en la zona comercial de Ibagué, Colombia,'' \emph{Revista Urbano}, vol. 28, no. 51, pp. 74--85, 2025, doi: 10.22320/07183607.2025.28.51.06.
+
+\bibitem{xu2024}
+S. Xu, S. Yuan, J. Li, X. Gao y J. Hu, ``Urban park green space use analysis based on trajectory big data: Experience from a medium-sized city in China,'' \emph{Urban Forestry \& Urban Greening}, vol. 96, Art. no. 128337, 2024, doi: 10.1016/j.ufug.2024.128337.
+
+\bibitem{scipy}
+P.~Virtanen \emph{et al.}, ``SciPy 1.0: Fundamental algorithms for scientific
+computing in Python,'' \emph{Nat. Methods}, vol.~17, pp.~261--272, 2020,
+doi: 10.1038/s41592-019-0686-2.
+
+\bibitem{meteored}
+Meteored, ``Tiempo y temperaturas en Juliaca.'' \url{https://www.meteored.pe}
+Consultado en noviembre de 2026.
+
+\bibitem{senamhi}
+SENAMHI, ``Boletín meteorológico de Puno.'' Servicio Nacional de Meteorología
+e Hidrología del Perú. \url{https://www.senamhi.gob.pe/}. Consultado el 10 de noviembre de 2026.
+
+\bibitem{feriados}
+Gobierno del Perú, ``Feriados 2026.'' \url{https://www.gob.pe/feriados}
+Consultado el 31 de octubre de 2026.
+
+\end{thebibliography}
+
+\end{document}
