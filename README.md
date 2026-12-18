@@ -36,8 +36,12 @@ Los registros corresponden a intervalos de observación y no representan necesar
 
 Los datos y materiales complementarios se encuentran disponibles públicamente en este repositorio de GitHub.
 
-## Autoría
-- Andrés Marcial Acero Mayta¹
-- Ronaldo Angelo Castillo Apaza¹
-- Johgo Choque Egawa¹
-- Tania Karin Butrón Maquera²
+## Autores y afiliaciones
+
+**Andrés Marcial Acero Mayta¹**, **Ronaldo Angelo Castillo Apaza¹** y **Johgo Choque Egawa¹**
+
+¹ Escuela Profesional de Arquitectura y Urbanismo, Universidad Nacional del Altiplano, Puno, Perú.
+
+**Tania Karin Butrón Maquera²**
+
+² Facultad de Ingeniería Estadística e Informática, Universidad Nacional del Altiplano, Puno, Perú.
