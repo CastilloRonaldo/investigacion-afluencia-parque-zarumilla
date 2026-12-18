@@ -37,5 +37,7 @@ Los registros corresponden a intervalos de observación y no representan necesar
 Los datos y materiales complementarios se encuentran disponibles públicamente en este repositorio de GitHub.
 
 ## Autoría
-
-Investigación académica sobre afluencia peatonal en el Parque Zarumilla, Juliaca, Perú.
+- Andrés Marcial Acero Mayta¹
+- Ronaldo Angelo Castillo Apaza¹
+- Johgo Choque Egawa¹
+- Tania Karin Butrón Maquera²
