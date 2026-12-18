@@ -5,11 +5,15 @@ type: dataset
 authors:
   - family-names: "Acero Mayta"
     given-names: "Andrés Marcial"
+    affiliation: "Escuela Profesional de Arquitectura y Urbanismo, Universidad Nacional del Altiplano, Puno, Perú"
   - family-names: "Castillo Apaza"
     given-names: "Ronaldo Angelo"
+    affiliation: "Escuela Profesional de Arquitectura y Urbanismo, Universidad Nacional del Altiplano, Puno, Perú"
   - family-names: "Choque Egawa"
     given-names: "Johgo"
+    affiliation: "Escuela Profesional de Arquitectura y Urbanismo, Universidad Nacional del Altiplano, Puno, Perú"
   - family-names: "Butrón Maquera"
     given-names: "Tania Karin"
+    affiliation: "Facultad de Ingeniería Estadística e Informática, Universidad Nacional del Altiplano, Puno, Perú"
 version: 1.0.0
 repository-code: "https://github.com/CastilloRonaldo/investigacion-afluencia-parque-zarumilla"
