@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use these data or materials, please cite this research."
+title: "Afluencia peatonal según el tipo de jornada en el Parque Zarumilla de Juliaca, Perú"
+type: dataset
+authors:
+  - family-names: "Acero Mayta"
+    given-names: "Andrés Marcial"
+  - family-names: "Castillo Apaza"
+    given-names: "Ronaldo Angelo"
+  - family-names: "Choque Egawa"
+    given-names: "Johgo"
+  - family-names: "Butrón Maquera"
+    given-names: "Tania Karin"
+version: 1.0.0
+repository-code: "https://github.com/CastilloRonaldo/investigacion-afluencia-parque-zarumilla"
